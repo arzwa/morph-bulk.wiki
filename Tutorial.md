@@ -108,3 +108,11 @@ morphbulk random -r1 5 -r2 10 -nt 100 ./morph_config.yaml ./datasets ./rr_out.cs
 ```
 
 This will run random runs for gene sets from size 5 to 10, with 100 gene sets per gene set size. The output will be stored in the `rr_out.csv` file. 
+
+## Post processing
+
+To get some nice summary files the `morphbulk post` command can be used. Running the following:
+```
+morphbulk post --go -p ./rr_out.csv bulk_output ./
+```
+Will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates.
