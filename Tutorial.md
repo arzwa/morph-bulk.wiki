@@ -9,11 +9,11 @@ The example directory is structured as such:
 example/
 ├── clusterings
 │   └── click
-│       ├── all.click.cl
-│       ├── female_flower.click.cl
-│       ├── male_flower.click.cl
-│       ├── root.click.cl
-│       └── vegetative.click.cl
+│       ├── all.click.cln
+│       ├── female_flower.click.cln
+│       ├── male_flower.click.cln
+│       ├── root.click.cln
+│       └── vegetative.click.cln
 ├── datasets
 │   ├── all.count_table.txt
 │   ├── female_flower.count_table.txt
