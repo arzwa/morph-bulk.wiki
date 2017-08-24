@@ -115,4 +115,17 @@ To get some nice summary files the `morphbulk post` command can be used. Running
 ```
 morphbulk post --go -p ./rr_out.csv bulk_output ./
 ```
-Will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates.
+will result in this printed to the screen and
+```
+2017-08-24 22:06:53 arthur-Aspire-S7-392 root[24468] WARNING Directory ./_example/ already exists, files may be overwritten!
+2017-08-24 22:06:53 arthur-Aspire-S7-392 root[24468] INFO Found p-values
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO Applying FDR correction at gene set level (Benjamini & Hochberg method, fdr-level = 0.05)
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO Evaluating GO_0000148
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                          Total number of gene sets: 24                          
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO           Number of significant scoring gene sets (FDR controlled): 1           
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                      Number of genes with new annotation: 3                     
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                             Number of annotations: 3                            
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates.
