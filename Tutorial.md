@@ -99,3 +99,12 @@ Rank	Gene ID	Score	Annotation
 30	zosma29g00930	1.67	Transcription factor HBP-1b(c1) (Fragment) 
 ```
 The file gives some information about the MORPH performance for this gene set. The best AUSR (area under the self-rank curve) that was achieved across different data set - clustering combinations is 0.30, which is not spectacular, yet not worthless for a gene set of 13 genes (note, only genes that were present in the data set that resulted in the best AUSR should counted when evaluating performance, both informally (as now) and formally (using permutation test based *p*-values)). The output file further records the average AUSR across data set - clustering combinations, the genes that were missing and present in the data set, the data set and clustering that was used and lastly the candidates themselves, ranked based on their *z*-scores.
+
+## Permutation based significance testing
+It is meaningful for multiple reasons to combine the AUSR performance metric with the gene set size to achieve a single performance metric that is comparable across gene sets. Indeed since the chances to observe a high AUSR are much higher for small gene sets than for larger ones, some correction for gene set size is needed. Therefore, in the MORPH bulk approach, permutation based *p*-values are computed through so-called random runs, which basically involves running MORPH on random gene set of different sizes. A random run can be performed using the `morphbulk random` command.
+
+```
+morphbulk random -r1 5 -r2 10 -nt 100 ./morph_config.yaml ./datasets ./rr_out.csv
+```
+
+This will run random runs for gene sets from size 5 to 10, with 100 gene sets per gene set size. The output will be stored in the `rr_out.csv` file. 
