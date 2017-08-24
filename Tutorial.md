@@ -55,46 +55,47 @@ To run a MORPH bulk run for the just created GO gene sets, use the `morphbulk bu
 morphbulk bulk morph_config.yaml gene_sets/go bulk_output
 ```
 
-This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained. A MORPH output file for GO:0000922 looks like this:
+This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained. A MORPH output file for GO:0000148 (1,3-beta-D-glucan synthase complex) looks like this:
 
 ```
-Best AUSR: 0.31
-Average AUSR: 0.08
+Best AUSR: 0.30
+Average AUSR: 0.18
 Gene expression data set: all.count_table.txt
 Clustering: click
-Genes of interest present in data set: zosma22g01460 zosma91g00640 zosma107g00830 zosma165g00350 zosma28g01070 zosma183g00010 
-Genes of interest missing in data set: zosma128g00080 zosma250g00010 zosma99g00130 zosma88g00120 
+Genes of interest present in data set: zosma76g01110 zosma8g00950 zosma68g00420 zosma70g00390 zosma277g00230 zosma294g00260 zosma277g00210 zosma16g00810 zosma104g00370 zosma202g00330 zosma88g00580 zosma376g00050 zosma82g00490 
+Genes of interest missing in data set: zosma430g00010 zosma617g00010 zosma134g00110 zosma504g00020 
 
 Candidates:
 Rank	Gene ID	Score	Annotation
-1	zosma203g00160	2.19	Ceramide kinase
-2	zosma66g00020	2.16	n/a
-3	zosma56g01560	2.16	Putative potassium transporter 12 
-4	zosma450g00020	2.03	n/a
-5	zosma101g00280	2.03	Zinc finger family protein
-6	zosma500g00020	2.02	n/a
-7	zosma207g00090	1.99	Arginine/serine-rich-splicing factor RSP40 
-8	zosma177g00400	1.98	WD-repeat protein, putative
-9	zosma58g00290	1.95	n/a
-10	zosma42g00030	1.93	ABC transporter B family member 20 
-11	zosma231g00160	1.92	n/a
-12	zosma241g00400	1.90	n/a
-13	zosma200g00260	1.84	CoA ligase
-14	zosma89g00400	1.82	Protein phosphatase methylesterase 1
-15	zosma45g00570	1.82	Pentatricopeptide repeat-containing protein
-16	zosma256g00110	1.82	Phosphatidylinositol 3-kinase-like protein
-17	zosma31g01040	1.81	Glycosyltransferase
-18	zosma97g00210	1.80	n/a
-19	zosma288g00260	1.80	n/a
-20	zosma34g00780	1.79	Metal-dependent hydrolase, beta-lactamase superfamily
-21	zosma97g00100	1.75	unknown protein
-22	zosma117g00570	1.75	Protein kinase, putative
-23	zosma19g00060	1.74	Histone-lysine N-methyltransferase
-24	zosma49g00930	1.74	GPI-anchored wall transfer protein
-25	zosma97g00260	1.72	n/a
-26	zosma25g00220	1.71	n/a
-27	zosma29g01040	1.71	Translationally-controlled tumor protein homolog 
-28	zosma16g00520	1.71	Mitochondrial carrier protein, putative
-29	zosma170g00150	1.68	Chalcone isomerase
-30	zosma54g00690	1.67	Nodulin-like / Major Facilitator Superfamily protein
+1	zosma133g00710	1.99	Phosphatidylinositol 4-kinase
+2	zosma172g00210	1.97	n/a
+3	zosma313g00030	1.97	O-acyltransferase WSD1
+4	zosma14g01140	1.95	Protein SEY1, putative
+5	zosma114g01110	1.94	n/a
+6	zosma240g00170	1.93	Vacuolar protein sorting-associated protein 32 homolog 1 
+7	zosma24g00590	1.93	Brefeldin A-inhibited guanine nucleotide-exchange protein 5 
+8	zosma29g01050	1.85	Universal stress protein
+9	zosma43g00080	1.84	NAD-dependent aldehyde dehydrogenase
+10	zosma19g00060	1.84	Histone-lysine N-methyltransferase
+11	zosma317g00100	1.80	Protein kinase superfamily protein
+12	zosma116g00150	1.80	S-adenosyl-L-methionine-dependent methyltransferases superfamilyprotein
+13	zosma70g00550	1.75	Sister chromatid cohesion protein PDS5
+14	zosma41g00340	1.75	Protein COBRA, putative
+15	zosma1g00930	1.75	n/a
+16	zosma8g01530	1.73	Calcium-dependent protein kinase 28 
+17	zosma104g00280	1.73	Protein kinase
+18	zosma68g00240	1.72	XH/XS domain-containing protein
+19	zosma375g00220	1.72	Probable pyruvate, phosphate dikinase regulatory protein, chloroplastic
+20	zosma122g00450	1.71	Vacuolar protein sorting-associated protein VTA1-like protein
+21	zosma1g03380	1.71	n/a
+22	zosma24g00980	1.70	Nuclear pore complex protein nup93, putative
+23	zosma56g00470	1.70	Aldose 1-epimerase, putative
+24	zosma235g00300	1.69	n/a
+25	zosma27g00530	1.69	Protein DEK
+26	zosma1g03390	1.68	Serine/threonine-protein kinase TEL1
+27	zosma9g00980	1.68	WD-repeat protein, putative
+28	zosma62g00350	1.68	n/a
+29	zosma183g00290	1.68	n/a
+30	zosma29g00930	1.67	Transcription factor HBP-1b(c1) (Fragment) 
 ```
+The file gives some information about the MORPH performance for this gene set. The best AUSR (area under the self-rank curve) that was achieved across different data set - clustering combinations is 0.30, which is not spectacular, yet not worthless for a gene set of 13 genes (note, only genes that were present in the data set that resulted in the best AUSR should counted when evaluating performance, both informally (as now) and formally (using permutation test based *p*-values)). The output file further records the average AUSR across data set - clustering combinations, the genes that were missing and present in the data set, the data set and clustering that was used and lastly the candidates themselves, ranked based on their *z*-scores.
