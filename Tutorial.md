@@ -55,4 +55,46 @@ To run a MORPH bulk run for the just created GO gene sets, use the `morphbulk bu
 morphbulk bulk morph_config.yaml gene_sets/go bulk_output
 ```
 
-This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained.
+This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained. A MORPH output file for GO:0000922 looks like this:
+
+```
+Best AUSR: 0.31
+Average AUSR: 0.08
+Gene expression data set: all.count_table.txt
+Clustering: click
+Genes of interest present in data set: zosma22g01460 zosma91g00640 zosma107g00830 zosma165g00350 zosma28g01070 zosma183g00010 
+Genes of interest missing in data set: zosma128g00080 zosma250g00010 zosma99g00130 zosma88g00120 
+
+Candidates:
+Rank	Gene ID	Score	Annotation
+1	zosma203g00160	2.19	Ceramide kinase
+2	zosma66g00020	2.16	n/a
+3	zosma56g01560	2.16	Putative potassium transporter 12 
+4	zosma450g00020	2.03	n/a
+5	zosma101g00280	2.03	Zinc finger family protein
+6	zosma500g00020	2.02	n/a
+7	zosma207g00090	1.99	Arginine/serine-rich-splicing factor RSP40 
+8	zosma177g00400	1.98	WD-repeat protein, putative
+9	zosma58g00290	1.95	n/a
+10	zosma42g00030	1.93	ABC transporter B family member 20 
+11	zosma231g00160	1.92	n/a
+12	zosma241g00400	1.90	n/a
+13	zosma200g00260	1.84	CoA ligase
+14	zosma89g00400	1.82	Protein phosphatase methylesterase 1
+15	zosma45g00570	1.82	Pentatricopeptide repeat-containing protein
+16	zosma256g00110	1.82	Phosphatidylinositol 3-kinase-like protein
+17	zosma31g01040	1.81	Glycosyltransferase
+18	zosma97g00210	1.80	n/a
+19	zosma288g00260	1.80	n/a
+20	zosma34g00780	1.79	Metal-dependent hydrolase, beta-lactamase superfamily
+21	zosma97g00100	1.75	unknown protein
+22	zosma117g00570	1.75	Protein kinase, putative
+23	zosma19g00060	1.74	Histone-lysine N-methyltransferase
+24	zosma49g00930	1.74	GPI-anchored wall transfer protein
+25	zosma97g00260	1.72	n/a
+26	zosma25g00220	1.71	n/a
+27	zosma29g01040	1.71	Translationally-controlled tumor protein homolog 
+28	zosma16g00520	1.71	Mitochondrial carrier protein, putative
+29	zosma170g00150	1.68	Chalcone isomerase
+30	zosma54g00690	1.67	Nodulin-like / Major Facilitator Superfamily protein
+```
