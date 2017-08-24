@@ -1,8 +1,7 @@
 ## Installing `morphbulk`
 
-Installing morphbulk is rather straightforward as it is an ordinary python (3.5) package
-(NB: it was not tested with other python versions). Please also note that only Linux based operating systems are supported.
-To install, clone the repository and run:
+If you have Python installed, installing morphbulk is rather straightforward as it is an ordinary python (3.5) package
+(NB: it was not tested with other python versions). Please also note that only Linux based operating systems are supported. To install, clone the repository and run:
 
     pip install ./morphbulk/ 
 
