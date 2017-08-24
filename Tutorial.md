@@ -128,4 +128,13 @@ will result in this printed to the screen and
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                             Number of annotations: 3                            
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
-will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates.
+will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates. It also creates a so-called *extended annotation*. The extended annotation file  generated here looks like this:
+
+```
+,rank,gene_set,p-value,gene,desc,genes_in_data,score,set_description,ausr
+0,3,GO_0000148,0,ZOSMA313G00030,O-acyltransferase WSD1,13,1.97,"1,3-beta-D-glucan synthase complex",0.3
+1,2,GO_0000148,0,ZOSMA172G00210,n/a,13,1.97,"1,3-beta-D-glucan synthase complex",0.3
+2,1,GO_0000148,0,ZOSMA133G00710,Phosphatidylinositol 4-kinase,13,1.99,"1,3-beta-D-glucan synthase complex",0.3
+```
+
+By default all candidate genes predicted for a gene set which has an AUSR with corresponding adjusted *p*-value < 0.05 that have a *z*-score > 1.96 are 'annotated' with the corresponding gene set. These cut off values can evidently be modified (see `morphbulk post --help` for info regarding parameter settings).
