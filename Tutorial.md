@@ -117,9 +117,9 @@ morphbulk post --go -p ./rr_out.csv bulk_output ./
 ```
 will result in this printed to the screen and
 ```
-2017-08-24 22:06:53 arthur-Aspire-S7-392 root[24468] WARNING Directory ./_example/ already exists, files may be overwritten!
+2017-08-24 22:06:53 arthur-Aspire-S7-392 root[24468] WARNING Directory ./ already exists, files may be overwritten!
 2017-08-24 22:06:53 arthur-Aspire-S7-392 root[24468] INFO Found p-values
-2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO Applying FDR correction at gene set level (Benjamini & Hochberg method, fdr-level = 0.05)
+2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO Applying FDR correction at gene set level (Benjamini & Hochberg method, FDR-level = 0.05)
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO Evaluating GO_0000148
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                          Total number of gene sets: 24                          
