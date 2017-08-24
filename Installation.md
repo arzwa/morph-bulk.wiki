@@ -24,7 +24,7 @@ MORPH has several dependencies, namely:
 - yamlcpp
 
 If the compilation would break on a missing dependency, please install them.
-At the time of writing, `gsl` and `yamlcpp` can be installed on aptitude using systems using the following commands:
+At the time of writing, `gsl` and `yamlcpp` can be installed on aptitude-using systems using the following commands:
 
     sudo apt-get install libgsl-dev
     sudo apt-get install libyaml-cpp-dev
