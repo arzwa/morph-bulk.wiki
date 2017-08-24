@@ -107,7 +107,7 @@ It is meaningful for multiple reasons to combine the AUSR performance metric wit
 morphbulk random -r1 5 -r2 10 -nt 100 ./morph_config.yaml ./datasets ./rr_out.csv
 ```
 
-This will run random runs for gene sets from size 5 to 10, with 100 gene sets per gene set size. The output will be stored in the `rr_out.csv` file. 
+This will run random runs for gene sets from size 5 to 10, with 100 gene sets per gene set size. The output will be stored in the `rr_out.csv` file. Note that this is a way too limited random run for significance assessment purposes, however for this toy example we don't want to wait too long of course. Suggested parameter settings are at least `-r1 5 -r2 35 -nt 1000` for real-life applications.
 
 ## Post processing
 
@@ -128,7 +128,7 @@ will result in this printed to the screen and
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                             Number of annotations: 3                            
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
-will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates. It also creates a so-called *extended annotation*. The extended annotation file  generated here looks like this:
+will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates. Note that only one gene set (GO_0000148) is found significant in this small toy example (also the random run performed here on which the *p*-values are based is way too limited). The post processing program also creates a so-called *extended annotation*. The extended annotation file  generated here looks like this:
 
 ```
 ,rank,gene_set,p-value,gene,desc,genes_in_data,score,set_description,ausr
