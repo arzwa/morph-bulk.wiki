@@ -4,6 +4,7 @@ Welcome on the MORPH bulk (`morphbulk`) wiki!
 1. [[Installation]]
 2. [[Data preparation]]
 3. [[Tutorial]]
+4. <a href="http://bioinformatics.psb.ugent.be/webtools/morphdb/morphDB/index/">MorphDB</a>
 
 ***
 If you use `morphbulk`, MorphDB or MORPH please cite:
