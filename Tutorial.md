@@ -31,7 +31,7 @@ The directory contains gene expression data for *Zostera marina* (eelgrass) and 
 When referring to 'adding a species to MORPH' we mean generating a MORPH configuration file. This can be performed using the `morphbulk add` command (note that for all subcommands, the `--help` flag can be used for usage instructions). To add the example directory to the MORPH configuration, run the following:
 
 ```
-morphbulk add -a example/zosma.go.tsv -c /tmp/ /home/arthur/morphdb/morphbulk/example/ zosma
+morphbulk add -a example/zosma.go.tsv -gs go -c /tmp/ /home/arthur/morphdb/morphbulk/example/ zosma
 ```  
 
 Which gives the following output: 
