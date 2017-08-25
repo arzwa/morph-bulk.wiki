@@ -102,6 +102,64 @@ Rank	Gene ID	Score	Annotation
 ```
 The file gives some information about the MORPH performance for this gene set. The best AUSR (area under the self-rank curve) that was achieved across different data set - clustering combinations is 0.30, which is not spectacular, yet not worthless for a gene set of 13 genes (note, only genes that were present in the data set that resulted in the best AUSR should counted when evaluating performance, both informally (as now) and formally (using permutation test based *p*-values)). The output file further records the average AUSR across data set - clustering combinations, the genes that were missing and present in the data set, the data set and clustering that was used and lastly the candidates themselves, ranked based on their *z*-scores.
 
+Once you have MORPH configuration file for your data (as acquired with `morphbulk add`), you can easily run MORPH on your custom gene sets. To this end there are two options, either you have a directory with your gene sets of interest, with a gene set file (*e.g.* `/home/custom_gene_sets/my_awesome_gene_set`) looking as follows:
+
+```
+Zosma24g01500 Zosma44g00980 Zosma7g01050 Zosma216g00050 Zosma80g00160 Zosma42g01070 Zosma155g00310 Zosma197g00130 Zosma135g00080 Zosma121g00530 Zosma216g00210 Zosma376g00050 Zosma76g01110 Zosma16g00810 Zosma79g00550 Zosma66g00570 Zosma277g00210 Zosma134g00110 Zosma104g00370 Zosma70g00390 Zosma430g00010 Zosma8g01020 Zosma294g00260 Zosma504g00020 Zosma397g00090 Zosma8g00950 Zosma88g00580 Zosma185g00370 Zosma82g00490 Zosma277g00230 Zosma617g00010 Zosma88g00280 Zosma82g00520 Zosma68g00420 Zosma202g00330 Zosma225g00140 Zosma106g00190
+```
+
+Using the previously generated configuration file for MORPH we can quickly analyse this set using `morphbulk run morph_config.yaml /home/custom_gene_sets/my_awesome_gene_set ./my_custom_gene_set_output`, which should give you this:
+
+```
+2017-08-25 18:21:12 arthur-Aspire-S7-392 root[1902] INFO Started chunk 1
+2017-08-25 18:21:12 arthur-Aspire-S7-392 root[1902] INFO Started last chunk
+zosma, my_awesome_gene_set, female_flower.count_table.txt, click: AUSR=0.18
+zosma, my_awesome_gene_set, male_flower.count_table.txt, click: AUSR=0.07
+zosma, my_awesome_gene_set, vegetative.count_table.txt, click: AUSR=0.07
+zosma, my_awesome_gene_set, root.count_table.txt, click: AUSR=0.13
+zosma, my_awesome_gene_set, all.count_table.txt, click: AUSR=0.10
+```
+ 
+Alternatively you can just use a functional annotation-like file analogous as we did before for the GO based gene sets for *Z. marina*. For example:
+
+```
+Zosma277g00210  my_awesome_gene_set
+Zosma277g00230  my_awesome_gene_set
+Zosma277g00230  my_awesome_gene_set
+Zosma294g00260  my_awesome_gene_set
+Zosma376g00050  my_awesome_gene_set
+Zosma430g00010  my_awesome_gene_set
+Zosma504g00020  my_awesome_gene_set
+Zosma617g00010  my_awesome_gene_set
+Zosma68g00420   my_awesome_gene_set
+Zosma70g00390   my_awesome_gene_set
+Zosma76g01110   my_awesome_gene_set
+Zosma82g00490   my_awesome_gene_set
+Zosma88g00580   my_awesome_gene_set
+Zosma8g00950    my_awesome_gene_set
+Zosma185g00370  my_awesome_gene_set
+Zosma216g00050  my_awesome_gene_set
+Zosma225g00140  my_awesome_gene_set
+Zosma24g01500   my_awesome_gene_set
+Zosma66g00570   my_awesome_gene_set
+Zosma79g00550   my_awesome_gene_set
+Zosma80g00160   my_awesome_gene_set
+Zosma106g00190  my_other_gene_set
+Zosma106g00190  my_other_gene_set
+Zosma121g00530  my_other_gene_set
+Zosma121g00530  my_other_gene_set
+Zosma42g01070   my_other_gene_set
+Zosma42g01070   my_other_gene_set
+Zosma7g01050    my_other_gene_set
+Zosma7g01050    my_other_gene_set
+Zosma8g01020    my_other_gene_set
+Zosma8g01020    my_other_gene_set
+Zosma228g00100  my_other_gene_set
+Zosma216g00210  my_other_gene_set
+```
+
+If your now run `morphbulk add` with this annotation file, the gene set files (as above) will be automatically generated.
+
 ## Permutation based significance testing
 It is meaningful for multiple reasons to combine the AUSR performance metric with the gene set size to achieve a single performance metric that is comparable across gene sets. Indeed since the chances to observe a high AUSR are much higher for small gene sets than for larger ones, some correction for gene set size is needed. Therefore, in the MORPH bulk approach, permutation based *p*-values are computed through so-called random runs, which basically involves running MORPH on random gene set of different sizes. A random run can be performed using the `morphbulk random` command.
 
