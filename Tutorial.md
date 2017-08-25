@@ -1,5 +1,5 @@
 This tutorial will show how to run a MORPH bulk run using the `morphbulk` command line interface (CLI).
-We will use the data in the `example` directory of the github repository.
+We will use the data in the `example` directory of the github repository. Everything was tested on GNU/Linux Ubuntu (16.04) with Python3.5 and MORPH 1.0.6 (packaged within the `morphbulk` distribution).
 
 ## Directory structure
 
