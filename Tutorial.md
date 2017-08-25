@@ -37,12 +37,12 @@ morphbulk add -a zosma.go.tsv -gs go -c /tmp /home/arthur/morphdb/morphbulk/_exa
 Which gives the following output: 
 
 ```
-2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Checking directory structure
-2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Writing configuration file for MORPH v1.0.6
-2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Processing functional annotation
-2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Writing jobs
-2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Making new directory for gene sets (mkdir /home/arthur/morphdb/morphbulk/_example/gene_sets/go)
-2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Done
+2017-08-25 18:31:34 arthur-Aspire-S7-392 root[6408] INFO Checking directory structure
+2017-08-25 18:31:34 arthur-Aspire-S7-392 root[6408] INFO Writing configuration file for MORPH v1.0.6
+2017-08-25 18:31:34 arthur-Aspire-S7-392 root[6408] INFO Processing functional annotation
+2017-08-25 18:31:34 arthur-Aspire-S7-392 root[6408] INFO Writing jobs (gene sets). Gene sets will be in /home/arthur/morphdb/morphbulk/_example/gene_sets/go.
+2017-08-25 18:31:34 arthur-Aspire-S7-392 root[6408] INFO Making new directory for gene sets (mkdir /home/arthur/morphdb/morphbulk/_example/gene_sets/go)
+2017-08-25 18:31:34 arthur-Aspire-S7-392 root[6408] INFO Done
 ```
 
 Which says exactly what it does. Now you should have a file named `morph_config.yaml`, and a directory `gene_sets` in the example directory.
