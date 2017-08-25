@@ -28,7 +28,7 @@ The directory contains gene expression data for *Zostera marina* (eelgrass) and 
 
 ## Generating a MORPH configuration file
 
-When referring to 'adding a species to MORPH' we mean generating a MORPH configuration file. This can be performed using the `morphbulk add` command (note that for all subcommands, the `--help` flag can be used for usage instructions). To add the example directory to the MORPH configuration, run the following:
+When referring to 'adding a species to MORPH' we mean generating a MORPH **configuration file**. This can be performed using the `morphbulk add` command (note that for all subcommands, the `--help` flag can be used for usage instructions). To add the example directory to the MORPH configuration, run the following:
 
 ```
 morphbulk add -a zosma.go.tsv -gs go -c /tmp /home/arthur/morphdb/morphbulk/_example/ zosma
@@ -57,7 +57,7 @@ To run a MORPH bulk run for the just created GO gene sets, use the `morphbulk ru
 morphbulk run morph_config.yaml gene_sets/go bulk_output
 ```
 
-This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained. A example of MORPH output file (`output/zosma__GO:0000148.txt`) for one of the gene sets (GO:0000148: 1,3-beta-D-glucan synthase complex) looks like this:
+This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained. A example of MORPH **output file** (`output/zosma__GO:0000148.txt`) for one of the gene sets (GO:0000148: 1,3-beta-D-glucan synthase complex) looks like this:
 
 ```
 Best AUSR: 0.30
@@ -102,7 +102,7 @@ Rank	Gene ID	Score	Annotation
 ```
 The file gives some information about the MORPH performance for this gene set. The best AUSR (area under the self-rank curve) that was achieved across different data set - clustering combinations is 0.30, which is not spectacular, yet not worthless for a gene set of 13 genes (note, only genes that were present in the data set that resulted in the best AUSR should counted when evaluating performance, both informally (as now) and formally (using permutation test based *p*-values)). The output file further records the average AUSR across data set - clustering combinations, the genes that were missing and present in the data set, the data set and clustering that was used and lastly the candidates themselves, ranked based on their *z*-scores.
 
-Once you have MORPH configuration file for your data (as acquired with `morphbulk add`), you can easily run MORPH on your custom gene sets. To this end there are two options, either you have a directory with your gene sets of interest, with a gene set file (*e.g.* `/home/custom_gene_sets/my_awesome_gene_set`) looking as follows:
+Once you have MORPH configuration file for your data (as acquired with `morphbulk add`), you can easily run MORPH on your **custom gene sets**. To this end there are two options, either you have a directory with your gene sets of interest, with a **gene set file** (*e.g.* `/home/custom_gene_sets/my_awesome_gene_set`) looking as follows:
 
 ```
 Zosma24g01500 Zosma44g00980 Zosma7g01050 Zosma216g00050 Zosma80g00160 Zosma42g01070 Zosma155g00310 Zosma197g00130 Zosma135g00080 Zosma121g00530 Zosma216g00210 Zosma376g00050 Zosma76g01110 Zosma16g00810 Zosma79g00550 Zosma66g00570 Zosma277g00210 Zosma134g00110 Zosma104g00370 Zosma70g00390 Zosma430g00010 Zosma8g01020 Zosma294g00260 Zosma504g00020 Zosma397g00090 Zosma8g00950 Zosma88g00580 Zosma185g00370 Zosma82g00490 Zosma277g00230 Zosma617g00010 Zosma88g00280 Zosma82g00520 Zosma68g00420 Zosma202g00330 Zosma225g00140 Zosma106g00190
@@ -120,7 +120,7 @@ zosma, my_awesome_gene_set, root.count_table.txt, click: AUSR=0.13
 zosma, my_awesome_gene_set, all.count_table.txt, click: AUSR=0.10
 ```
  
-Alternatively you can just use a functional annotation-like file analogous as we did before for the GO based gene sets for *Z. marina*. For example:
+Alternatively you can just use a functional **annotation-like file** analogous as we did before for the GO based gene sets for *Z. marina*. For example:
 
 ```
 Zosma277g00210  my_awesome_gene_set
@@ -161,7 +161,7 @@ Zosma216g00210  my_other_gene_set
 If your now run `morphbulk add` with this annotation file, the gene set files (as above) will be automatically generated.
 
 ## Permutation based significance testing
-It is meaningful for multiple reasons to combine the AUSR performance metric with the gene set size to achieve a single performance metric that is comparable across gene sets. Indeed since the chances to observe a high AUSR are much higher for small gene sets than for larger ones, some correction for gene set size is needed. Therefore, in the MORPH bulk approach, permutation based *p*-values are computed through so-called random runs, which basically involves running MORPH on random gene set of different sizes. A random run can be performed using the `morphbulk random` command.
+It is meaningful for multiple reasons to combine the AUSR performance metric with the gene set size to achieve a single performance metric that is comparable across gene sets. Indeed since the chances to observe a high AUSR are much higher for small gene sets than for larger ones, some correction for gene set size is needed. Therefore, in the MORPH bulk approach, permutation based *p*-values are computed through so-called **random runs**, which basically involves running MORPH on random gene set of different sizes. A random run can be performed using the `morphbulk random` command.
 
 ```
 morphbulk random -r1 5 -r2 10 -nt 100 ./morph_config.yaml ./datasets ./rr_out.csv
@@ -171,7 +171,7 @@ This will run random runs for gene sets from size 5 to 10, with 100 gene sets pe
 
 ## Post processing
 
-To get some nice summary files the `morphbulk post` command can be used. Running the following:
+To get some nice **summary files** the `morphbulk post` command can be used. Running the following:
 ```
 morphbulk post --go -p ./rr_out.csv bulk_output ./
 ```
@@ -188,7 +188,7 @@ will result in this printed to the screen and
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO                             Number of annotations: 3                            
 2017-08-24 22:06:57 arthur-Aspire-S7-392 root[24468] INFO ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 ```
-will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates. Note that only one gene set (GO_0000148) is found significant in this small toy example (also the random run performed here on which the *p*-values are based is way too limited). The post processing program also creates a so-called *extended annotation*. The extended annotation file  generated here looks like this:
+will generate a summary file `summary.csv` and some other files listing transporters, signaling genes, transcription factors and unknown genes that were predicted as significant candidates. Note that only one gene set (GO_0000148) is found significant in this small toy example (also the random run performed here on which the *p*-values are based is way too limited). The post processing program also creates a so-called **extended annotation**. The extended annotation file  generated here looks like this:
 
 ```
 ,rank,gene_set,p-value,gene,desc,genes_in_data,score,set_description,ausr
