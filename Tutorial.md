@@ -49,10 +49,10 @@ Which says exactly what it does. Now you should have a file named `morph_config.
 
 ## Running a MORPH bulk run
 
-To run a MORPH bulk run for the just created GO gene sets, use the `morphbulk bulk` command:
+To run a MORPH bulk run for the just created GO gene sets, use the `morphbulk run` command:
 
 ```
-morphbulk bulk morph_config.yaml gene_sets/go bulk_output
+morphbulk run morph_config.yaml gene_sets/go bulk_output
 ```
 
 This will spit a lot of messages to the screen. A directory `bulk_output` will be created where the result files can be obtained. A MORPH output file for GO:0000148 (1,3-beta-D-glucan synthase complex) looks like this:
