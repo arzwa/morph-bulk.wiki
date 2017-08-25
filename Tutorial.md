@@ -31,16 +31,18 @@ The directory contains gene expression data for *Zostera marina* (eelgrass) and 
 When referring to 'adding a species to MORPH' we mean generating a MORPH configuration file. This can be performed using the `morphbulk add` command (note that for all subcommands, the `--help` flag can be used for usage instructions). To add the example directory to the MORPH configuration, run the following:
 
 ```
-morphbulk add -a example/zosma.go.tsv -gs go -c /tmp/ /home/arthur/morphdb/morphbulk/example/ zosma
+morphbulk add -a zosma.go.tsv -gs go -c /tmp /home/arthur/morphdb/morphbulk/_example/ zosma
 ```  
 
 Which gives the following output: 
 
 ```
-2017-08-24 19:57:57 arthur-Aspire-S7-392 root[1012] INFO Checking directory structure
-2017-08-24 19:57:57 arthur-Aspire-S7-392 root[1012] INFO Writing configuration file for MORPH v1.0.6
-2017-08-24 19:57:57 arthur-Aspire-S7-392 root[1012] INFO Processing functional annotation
-2017-08-24 19:57:57 arthur-Aspire-S7-392 root[1012] INFO Writing jobs
+2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Checking directory structure
+2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Writing configuration file for MORPH v1.0.6
+2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Processing functional annotation
+2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Writing jobs
+2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Making new directory for gene sets (mkdir /home/arthur/morphdb/morphbulk/_example/gene_sets/go)
+2017-08-25 18:02:02 arthur-Aspire-S7-392 root[26366] INFO Done
 ```
 
 Which says exactly what it does. Now you should have a file named `morph_config.yaml`, and a directory `gene_sets` in the example directory.
