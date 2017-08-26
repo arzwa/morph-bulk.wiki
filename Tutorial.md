@@ -199,6 +199,17 @@ will generate a summary file `summary.csv` and some other files listing transpor
 
 By default all candidate genes predicted for a gene set which has an AUSR with corresponding adjusted *p*-value < 0.05 that have a *z*-score > 1.96 are 'annotated' with the corresponding gene set. These cut off values can evidently be modified (see `morphbulk post --help` for info regarding parameter settings).
 
+## Pipeline mode
+
+For the above analysis workflow, a pipeline mode is also provided. For a correctly structured data directory and a tab delimited functional annotation file a MORPH bulk run with permutation testing and summary output can be performed using the command `morphbulk pipeline`. For example using the example data:
+
+```
+morphbulk pipeline /path_to/morphbulk/example/ zosma ./example/zosma.go.tsv ./example/pipeline
+```
+
+Will perform the full analysis described in the above tutorial (your reaction: why didn't you show this earlier?).
+However, performing the commands separately was more thoroughly tested and provides you with more control over the workflow and is therefore the recommended practice.
+
 ## Making an RDF graph
 
 The `morphbulk rdf` command enables the generation of an <a href="https://www.w3.org/2001/sw/wiki/RDF">RDF</a> graph. An RDF graph can be used as a graph database when loading in a <a href="https://en.wikipedia.org/wiki/Triplestore">Triplestore</a> and such RDF graphs form the basis of the <a href="http://bioinformatics.psb.ugent.be/webtools/morphdb/morphDB/index/">MorphDB</a> database. This will probably not be of interest for more users, however since the functionality is included it is shown here anyway. 
@@ -251,4 +262,3 @@ WHERE {
 ```
 
 Now we find that the gene ZOSMA19G00060 is the sole gene that is among the top 30 candidates for both GO:0000148 (1,3-beta-D-glucan synthase complex) and another bait gene set, namely GO:0000922 (spindle pole) with AUSR = 0.31. Queries with SPARQL can be arbitrarily complex, however to get acquainted with SPARQL and RDF, please consult a tutorial on these matters.
-
