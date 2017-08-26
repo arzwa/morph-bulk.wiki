@@ -208,6 +208,15 @@ After executing the previous steps in this tutorial, an RDF graph can be easily 
 ```
 morphbulk rdf -p rr.csv -t go --go -s zosma ./output/ graph.ttl
 ```
+Which should print something like this on your terminal:
+
+```
+2017-08-26 11:00:41 arthur-Aspire-S7-392 root[5659] INFO /---\  Start processing  MORPH output  /---\
+2017-08-26 11:00:41 arthur-Aspire-S7-392 root[5659] INFO \---/ processed   10 of   24 gene sets \---/
+2017-08-26 11:00:41 arthur-Aspire-S7-392 root[5659] INFO  \-/  processed   20 of   24 gene sets  \-/ 
+2017-08-26 11:00:41 arthur-Aspire-S7-392 root[5659] INFO   X       Adding gene descriptions       X  
+2017-08-26 11:00:41 arthur-Aspire-S7-392 root[5659] INFO  /-\         Serializing  graph         /-\ 
+```
 
 Note that the default RDF serialization is the Turtle format (`.ttl`). The resulting turtle file `graph.ttl` can now be loaded in a triplestore, such as for example Apache Jena Fuseki (<http://jena.apache.org/>). If you have downloaded Apache Jena Fuseki, you can easily load the RDF graph in a database server, just run 
 
