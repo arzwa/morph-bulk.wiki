@@ -198,3 +198,48 @@ will generate a summary file `summary.csv` and some other files listing transpor
 ```
 
 By default all candidate genes predicted for a gene set which has an AUSR with corresponding adjusted *p*-value < 0.05 that have a *z*-score > 1.96 are 'annotated' with the corresponding gene set. These cut off values can evidently be modified (see `morphbulk post --help` for info regarding parameter settings).
+
+## Making an RDF graph
+
+The `morphbulk rdf` command enables the generation of an <a href="https://www.w3.org/2001/sw/wiki/RDF">RDF</a> graph. An RDF graph can be used as a graph database when loading in a <a href="https://en.wikipedia.org/wiki/Triplestore">Triplestore</a> and such RDF graphs form the basis of the <a href="http://bioinformatics.psb.ugent.be/webtools/morphdb/morphDB/index/">MorphDB</a> database. This will probably not be of interest for more users, however since the functionality is included it is shown here anyway. 
+
+After executing the previous steps in this tutorial, an RDF graph can be easily generated using following command from within the `example` directory.
+
+```
+morphbulk rdf -p rr.csv -t go --go -s zosma ./output/ graph.ttl
+```
+
+Note that the default RDF serialization is the Turtle format (`.ttl`). The resulting turtle file `graph.ttl` can now be loaded in a triplestore, such as for example Apache Jena Fuseki (<http://jena.apache.org/>). If you have downloaded Apache Jena Fuseki, you can easily load the RDF graph in a database server, just run 
+
+```
+/path/to/apache-jena-fuseki_directory/fuseki-server --file graph.ttl /zosma
+```
+
+and now you should be able to navigate to <http://localhost:3030/index.html> in your browser (or check if another port would be used). Now navigate to the `dataset` > `info` and click `count triples in all graphs`, which should give you 2128 triples.
+Now navigate to the `dataset` > `query` tab. Here you can perform SPARQL queries, hcih is not that interesting for this small data set, but can be very interesting for addressing questions in larger datasets. Try out the example query:
+
+```
+SELECT ?subject ?predicate ?object
+WHERE {
+  ?subject ?predicate ?object
+}
+LIMIT 25
+```
+Which selects the first 25 Triples in the graph. A more meaningful query would be 'give me all genes that are candidates for GO:0000148 that are also candidate for some other gene set and give the AUSR of that gene set'. The query below will suffice for that purpose:
+
+```
+PREFIX m:<http://morph.org/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?g ?s ?d ?a
+WHERE {
+  ?g m:is_candidate_of m:gene_set_sp\#zosma_GO_0000148 ;
+     m:is_candidate_of ?s ;
+  ?s rdfs:label ?d ;
+     m:has_ausr ?a .
+  FILTER (?s != m:gene_set_sp\#zosma_GO_0000148)
+}
+```
+
+Now we find that the gene ZOSMA19G00060 is the sole gene that is among the top 30 candidates for both GO:0000148 (1,3-beta-D-glucan synthase complex) and another bait gene set, namely GO:0000922 (spindle pole) with AUSR = 0.31. Queries with SPARQL can be arbitrarily complex, however to get acquainted with SPARQL and RDF, please consult a tutorial on these matters.
+
