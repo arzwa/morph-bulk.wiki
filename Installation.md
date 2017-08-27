@@ -44,3 +44,13 @@ You should get the following synopsis:
     Exception: Invalid argument count
 
 Please put `morph` in your path environment variable as this will make usage of `morph-bulk` easier.
+
+## Testing your installation
+
+We suggest you follow the [[Tutorial]] that can be found on this wiki to see if everything works fine on your system. However if you're impatient and want to test whether you're `morph-bulk` and `morph` installation went correctly you could run the following test:
+
+```
+morph-bulk pipeline -r1 5 -r2 10 -nt 100 /absolute_path_to/morph-bulk/example/ zosma ./zosma.go.tsv ./pipeline_out/
+``` 
+
+from within the example directory. If all goes well this should finish without errors in about one minute.
