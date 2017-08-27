@@ -1,18 +1,18 @@
-## Installing `morphbulk`
+## Installing `morph-bulk`
 
-If you have Python installed, installing morphbulk is rather straightforward as it is an ordinary python (3.5) package
+If you have Python installed, installing morph-bulk is rather straightforward as it is an ordinary python (3.5) package
 (NB: it was not tested with other python versions). Please also note that only Linux based operating systems are supported (tested on Ubuntu 16.04). To install, clone the repository and run:
 
-    pip install ./morphbulk/ 
+    pip install ./morph-bulk/ 
 
-If it worked you should now be able to run morphbulk. Test it by running `morphbulk --help` and evaluate whether the output
-looks like a help message. Sometimes the system doesn't allow the entry point creation, so if you get something like a `command not found` error, try running the CLI directly by navigating in the morphbulk directory and running `python ./morphbulk.py --help`, which should give you a nice help message.
+If it worked you should now be able to run morph-bulk. Test it by running `morph-bulk --help` and evaluate whether the output
+looks like a help message. Sometimes the system doesn't allow the entry point creation, so if you get something like a `command not found` error, try running the CLI directly by navigating in the morph-bulk directory and running `python ./morphbulk.py --help`, which should give you a nice help message.
 
 ## Installing MORPH (v1.0.6) 
 
 Installing MORPH can be somewhat more of a hassle, but normally it should go without problem. The following commands should do:
 
-    cd morphbulk/morph-v1.0.6/build/release
+    cd morph-bulk/morph-v1.0.6/build/release
     ./cmake_
     make
 
@@ -43,8 +43,4 @@ You should get the following synopsis:
 
     Exception: Invalid argument count
 
-Please put `morph` in your path environment variable as this will make usage of `morphbulk` easier.
-
-
-
-    
+Please put `morph` in your path environment variable as this will make usage of `morph-bulk` easier.
