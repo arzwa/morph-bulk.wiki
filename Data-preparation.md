@@ -1,5 +1,5 @@
 In order to use MORPH, you need one or more expression data sets and clusterings thereof.
-The input for `morphbulk add`, the utility for adding a new species to MORPH is a directory containing these data sets and clusterings. On this page the structure of the directory and required data formats are described. 
+The input for `morph-bulk add`, the utility for adding a new species to MORPH is a directory containing these data sets and clusterings. On this page the structure of the directory and required data formats are described. 
 
 ## Input directory
 
