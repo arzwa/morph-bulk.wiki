@@ -28,6 +28,14 @@ At the time of writing, `gsl` and `yamlcpp` can be installed on aptitude-using s
     sudo apt-get install libgsl-dev
     sudo apt-get install libyaml-cpp-dev
 
+To install the `boost` libraries, easiest way is:
+    
+    sudo apt-get install libboost-all-dev
+
+If you would also lack the cmake library then run:
+
+    sudo apt-get install cmake
+
 After compilation check if the installation succeeded by running the `morph` executable.
 You should get the following synopsis:
 
