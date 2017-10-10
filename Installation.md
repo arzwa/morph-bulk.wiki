@@ -32,7 +32,7 @@ To install the `boost` libraries, easiest way is:
     
     sudo apt-get install libboost-all-dev
 
-If you would also lack the cmake library then run:
+If you would also lack the `cmake` library then run:
 
     sudo apt-get install cmake
 
