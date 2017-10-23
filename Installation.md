@@ -1,7 +1,7 @@
 ## Installing `morph-bulk`
 
 If you have Python installed, installing morph-bulk is rather straightforward as it is an ordinary python (3.5) package
-(NB: it was not tested with other python versions). Please also note that only Linux based operating systems are supported (tested on Ubuntu 16.04). To install, clone the repository and run:
+(NB: it was not tested with other python versions). We suggest you install morph-bulk in a fresh <a href='https://virtualenv.pypa.io/en/stable/'>virtual environment</a>. If you're not acquainted with virtual environments, check it out, it makes python life easier. Please also note that only Linux based operating systems are supported (tested on Ubuntu 16.04). To install, clone the repository and run:
 
     pip install ./morph-bulk/ 
 
