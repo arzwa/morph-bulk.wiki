@@ -1,4 +1,30 @@
-## Installing `morph-bulk`
+## Install morph-bulk using Singularity (recommended)
+
+The easiest way to install morph-bulk is using the Singularity container.
+Singularity uses a container concept similar to Docker. Singularity
+containers can be used to package entire scientific workflows, software
+and libraries, and even data. Install Singularity following the
+instructions here: http://singularity.lbl.gov/index.html
+
+If you have singularity installed, you can create the `morph-bulk` image
+using the following command (assuming you are inside the cloned repository):
+
+    sudo singularity build morph-bulk.simg morph-bulk.shub
+
+This will create the `morph-bulk.simg` image file. Now you can use
+`morph-bulk` like you would do normally but bear in mind that instead of
+calling the `morph-bulk` executable directly, you now have to run
+
+    singularity exec morph-bulk.simg morph-bulk <command>
+
+You can test you're installation by running an analysis on the example
+directory inside the morph-bulk repository.
+
+    singularity exec morph-bulk.simg morph-bulk pipeline -r1 5 -r2 10 -nt 100 ./example/ zosma ./zosma.go.tsv ./pipeline_out/
+
+If this runs smoothly, everything is installed correctly.
+
+## Install morph-bulk the classical way
 
 If you have Python installed, installing morph-bulk is rather straightforward as it is an ordinary python (3.5) package
 (NB: it was not tested with other python versions). We suggest you install morph-bulk in a fresh <a href='https://virtualenv.pypa.io/en/stable/'>virtual environment</a>. If you're not acquainted with virtual environments, check it out, it makes python life easier. Please also note that only Linux based operating systems are supported (tested on Ubuntu 16.04). To install, clone the repository and run:
