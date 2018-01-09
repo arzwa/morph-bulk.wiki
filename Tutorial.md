@@ -1,6 +1,9 @@
 This tutorial will show how to run a MORPH bulk run using the `morph-bulk` command line interface (CLI).
 We will use the data in the `example` directory of the github repository. Everything was tested on GNU/Linux Ubuntu (16.04) with Python3.5 and MORPH 1.0.6 (packaged within the `morph-bulk` distribution).
 
+**Important note**: If you are using the Singularity container to run morph-bulk, replace
+`morph-bulk` with `singularity exec morph-bulk.simg morph-bulk` in the examples below.
+
 ## Directory structure
 
 As explained in the [[Data preparation]] section of this wiki, the input directory for `morph-bulk` has a dedicated structure.
