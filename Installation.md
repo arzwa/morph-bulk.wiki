@@ -23,8 +23,10 @@ directory inside the morph-bulk repository.
     singularity exec morph-bulk.simg morph-bulk pipeline -r1 5 -r2 10 -nt 100 ./example/ zosma ./zosma.go.tsv ./pipeline_out/
 
 If this runs smoothly, everything is installed correctly.
-
+## Installing `morph-bulk`
 ## Install morph-bulk the classical way
+
+### The python package
 
 If you have Python installed, installing morph-bulk is rather straightforward as it is an ordinary python (3.5) package
 (NB: it was not tested with other python versions). We suggest you install morph-bulk in a fresh <a href='https://virtualenv.pypa.io/en/stable/'>virtual environment</a>. If you're not acquainted with virtual environments, check it out, it makes python life easier. Please also note that only Linux based operating systems are supported (tested on Ubuntu 16.04). To install, clone the repository and run:
@@ -34,7 +36,7 @@ If you have Python installed, installing morph-bulk is rather straightforward as
 If it worked you should now be able to run morph-bulk. Test it by running `morph-bulk --help` and evaluate whether the output
 looks like a help message. Sometimes the system doesn't allow the entry point creation, so if you get something like a `command not found` error, try running the CLI directly by navigating in the morph-bulk directory and running `python ./morphbulk.py --help`, which should give you a nice help message.
 
-## Installing MORPH (v1.0.6) 
+### Installing MORPH (v1.0.6) 
 
 Installing MORPH can be somewhat more of a hassle, but normally it should go without problem. The following commands should do:
 
